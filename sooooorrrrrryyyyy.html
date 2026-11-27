@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Pammo 💌</title>
+
+  <!-- Google Fonts: Playfair Display (Romantic Serif), Plus Jakarta Sans (Clean Body UI) & Caveat (Handwritten Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF5F7',
+            blush: '#FFE8EE',
+            rose: {
+              DEFAULT: '#9F2B48',
+              dark: '#801F38',
+              light: '#F4A2B3',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E8CE74',
+              dark: '#B38E22',
+            },
+            cocoa: '#2D1520',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Smooth Rendering */
+    html,
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #FFF5F7 0%, #FFE8EE 100%);
+      color: #2D1520;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-romantic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Warm Cotton-Paper Texture */
+    .paper-card {
+      background-color: #FFFDFB;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(244, 162, 179, 0.16), transparent 58%),
+        radial-gradient(circle at 82% 82%, rgba(212, 175, 55, 0.11), transparent 58%),
+        radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 0),
+        radial-gradient(rgba(159, 43, 72, 0.05) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 32px 32px;
+      background-position: 0 0, 0 0, 0 0, 12px 16px;
+      box-shadow:
+        0 22px 50px -12px rgba(159, 43, 72, 0.16),
+        0 6px 20px -4px rgba(212, 175, 55, 0.16),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.32);
+    }
+
+    /* Gold Ornamental Divider */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(212, 175, 55, 0) 0%,
+        rgba(212, 175, 55, 0.7) 50%,
+        rgba(212, 175, 55, 0) 100%
+      );
+    }
+
+    /* 3D Envelope Styling */
+    .envelope-perspective {
+      perspective: 1400px;
+    }
+
+    .envelope-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 5;
+    }
+
+    .envelope-left-fold {
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .envelope-right-fold {
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .envelope-bottom-fold {
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    }
+
+    .envelope-letter-peek {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+
+    .envelope-open .envelope-letter-peek {
+      transform: translateY(-46px);
+    }
+
+    /* Wax Seal Embossed Look (Crimson & Champagne Gold) */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #C43B5D 0%, #9F2B48 52%, #6E192E 100%);
+      box-shadow:
+        0 8px 22px rgba(110, 25, 46, 0.45),
+        inset 0 2px 4px rgba(255, 232, 238, 0.45),
+        inset 0 -3px 6px rgba(45, 21, 32, 0.55),
+        0 0 0 3px rgba(212, 175, 55, 0.75);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .envelope-open .wax-seal {
+      transform: translate(-50%, -50%) scale(0.4) rotate(25deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Gentle Pulse Animation for CTA */
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 26px -4px rgba(159, 43, 72, 0.42);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 14px 32px -2px rgba(159, 43, 72, 0.58);
+      }
+    }
+
+    .btn-pulse {
+      animation: gentlePulse 2.4s infinite ease-in-out;
+    }
+
+    /* Stage Entrance Animation */
+    @keyframes stageReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stage-enter {
+      animation: stageReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Coupon Ticket Perforation & Stamp */
+    .coupon-card {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .coupon-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .coupon-card:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.3) rotate(-22deg);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.92) rotate(-9deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(-11deg);
+      }
+    }
+
+    .claimed-stamp {
+      animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Cute SVG Animations */
+    @keyframes bearSway {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2deg) translateY(-3px); }
+    }
+
+    @keyframes floatMiniHeart {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+      50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .animate-bear-sway {
+      transform-origin: bottom center;
+      animation: bearSway 3.4s ease-in-out infinite;
+    }
+
+    .animate-mini-heart {
+      animation: floatMiniHeart 2.2s ease-in-out infinite;
+    }
+
+    .animate-blink {
+      transform-origin: center;
+      animation: eyeBlink 4.2s infinite;
+    }
+
+    /* Playful Dodging Button Smooth Transition */
+    #no-btn {
+      transition:
+        left 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+        top 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    #yes-btn {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full relative selection:bg-blush selection:text-rose-dark">
+
+  <!-- Ambient Floating Hearts & Glowing Bokeh Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Celebration Confetti & Falling Hearts Canvas -->
+  <canvas id="celebration-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Main Centered Interactive Container -->
+  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+    <!-- Subtle Stage Progress Dots (Visible after opening envelope) -->
+    <nav id="progress-dots" aria-label="Story progress" class="hidden items-center gap-2.5 mb-6 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-gold/25 shadow-sm">
+      <button type="button" data-step="2" class="step-dot w-2.5 h-2.5 rounded-full bg-rose transition-all duration-300" title="Apology Letter"></button>
+      <button type="button" data-step="3" class="step-dot w-2.5 h-2.5 rounded-full bg-rose/25 transition-all duration-300" title="Peace Offerings"></button>
+      <button type="button" data-step="4" class="step-dot w-2.5 h-2.5 rounded-full bg-rose/25 transition-all duration-300" title="Forgiveness Question"></button>
+      <button type="button" data-step="5" class="step-dot w-2.5 h-2.5 rounded-full bg-rose/25 transition-all duration-300" title="Celebration"></button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: THE SEALED ENVELOPE                              -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="w-full max-w-md mx-auto flex flex-col items-center text-center stage-enter">
+      <div class="mb-6">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-blush/80 text-rose-dark border border-rose/20 shadow-xs">
+          Special Delivery
+        </span>
+      </div>
+
+      <!-- 3D-Style CSS Wax-Sealed Envelope -->
+      <div class="envelope-perspective w-full max-w-[390px] sm:max-w-[420px] mx-auto mb-8">
+        <div
+          id="envelope-box"
+          role="button"
+          tabindex="0"
+          aria-label="Open sealed letter for Pammo"
+          class="envelope-wrapper relative w-full h-56 sm:h-64 cursor-pointer select-none focus:outline-none"
+        >
+          <!-- Envelope Back Base with Gold Foil Border Details -->
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F9C6D2] via-[#F4A2B3] to-[#E88CA0] shadow-[0_24px_50px_-12px_rgba(159,43,72,0.3)] border-2 border-gold/65">
+            <div class="absolute inset-2 rounded-xl border border-gold/45 pointer-events-none"></div>
+          </div>
+
+          <!-- Inner Letter Card Peeking Out -->
+          <div class="envelope-letter-peek absolute inset-x-5 top-3 bottom-4 rounded-xl bg-[#FFFDFB] border border-gold/45 shadow-md flex flex-col items-center justify-start pt-4 px-4 z-10">
+            <p class="font-script text-rose text-lg sm:text-xl font-semibold">My Dearest <span class="js-recipient-name">Pammo</span>...</p>
+            <div class="w-16 h-0.5 bg-gold/55 rounded-full mt-1"></div>
+          </div>
+
+          <!-- Left Pocket Fold -->
+          <div class="envelope-left-fold absolute inset-0 rounded-l-2xl bg-gradient-to-r from-[#FFE8EE] to-[#FAD3DD] z-20 pointer-events-none"></div>
+
+          <!-- Right Pocket Fold -->
+          <div class="envelope-right-fold absolute inset-0 rounded-r-2xl bg-gradient-to-l from-[#FFE5EC] to-[#F8CED9] z-20 pointer-events-none"></div>
+
+          <!-- Bottom Pocket Fold with Front Label & Gold Foil Border -->
+          <div class="envelope-bottom-fold absolute inset-0 rounded-b-2xl bg-gradient-to-t from-[#F7C8D4] via-[#FFE5EC] to-[#FFF5F7] z-30 flex flex-col items-center justify-end pb-5 sm:pb-6 px-4 pointer-events-none">
+            <div class="bg-[#FFFDFB]/92 backdrop-blur-xs px-5 py-2.5 rounded-xl border-2 border-gold/60 shadow-sm">
+              <p class="font-romantic font-bold text-base sm:text-lg text-cocoa tracking-wide">
+                For <span class="js-recipient-name">Pammo</span> 💌
+              </p>
+              <p class="font-script text-sm sm:text-base text-rose font-semibold leading-none mt-0.5">
+                Sealed with all my heart
+              </p>
+            </div>
+          </div>
+
+          <!-- Top Rotating Triangular Flap -->
+          <div class="envelope-flap absolute inset-0 rounded-t-2xl bg-gradient-to-b from-[#F4A2B3] via-[#F9C6D2] to-[#FFE8EE] z-40 pointer-events-none shadow-md"></div>
+
+          <!-- Embossed Crimson & Gold Heart Wax Seal -->
+          <div
+            id="wax-seal-btn"
+            class="wax-seal absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-gold-light"
+          >
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pulsing Open Letter CTA Button -->
+      <button
+        id="open-letter-btn"
+        type="button"
+        class="btn-pulse inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-rose hover:bg-rose-dark text-white font-semibold text-base sm:text-lg tracking-wide transition-colors cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/30"
+      >
+        <span>Open Letter</span>
+        <span aria-hidden="true">💌</span>
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: THE HEARTFELT APOLOGY NOTE                       -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="hidden w-full max-w-xl mx-auto">
+      <div class="paper-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <!-- Subtle Corner Gold Flourishes -->
+        <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-gold/40 rounded-tl-xl pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-gold/40 rounded-tr-xl pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-gold/40 rounded-bl-xl pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-gold/40 rounded-br-xl pointer-events-none"></div>
+
+        <!-- Cute Animated SVG Bear Holding Pastel Pink Roses with Floating Heart Sparkles -->
+        <div class="flex justify-center mb-3">
+          <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+            <!-- Soft Blush Halo behind Bear -->
+            <div class="absolute inset-2 rounded-full bg-blush/80 blur-md"></div>
+
+            <svg class="relative w-32 h-32 sm:w-36 sm:h-36 animate-bear-sway" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute bear holding pastel pink roses">
+              <!-- Floating Heart Sparkles -->
+              <g class="animate-mini-heart">
+                <path d="M90 20C87.2 15.8 81 16.5 81 21.5C81 25.8 90 31.5 90 31.5C90 31.5 99 25.8 99 21.5C99 16.5 92.8 15.8 90 20Z" fill="#9F2B48"/>
+                <path d="M40 38L41.8 42.2L46 44L41.8 45.8L40 50L38.2 45.8L34 44L38.2 42.2L40 38Z" fill="#D4AF37"/>
+                <path d="M141 36L142.5 39.5L146 41L142.5 42.5L141 46L139.5 42.5L136 41L139.5 39.5L141 36Z" fill="#D4AF37"/>
+                <path d="M146 72C144.4 69.6 141 70 141 72.8C141 75.2 146 78.5 146 78.5C146 78.5 151 75.2 151 72.8C151 70 147.6 69.6 146 72Z" fill="#F4A2B3"/>
+              </g>
+
+              <!-- Bear Ears -->
+              <circle cx="57" cy="57" r="16" fill="#C68B63"/>
+              <circle cx="57" cy="57" r="9" fill="#F4A2B3"/>
+              <circle cx="123" cy="57" r="16" fill="#C68B63"/>
+              <circle cx="123" cy="57" r="9" fill="#F4A2B3"/>
+
+              <!-- Bear Body -->
+              <ellipse cx="90" cy="134" rx="38" ry="34" fill="#C68B63"/>
+              <ellipse cx="90" cy="136" rx="24" ry="22" fill="#E6B898"/>
+
+              <!-- Bear Head -->
+              <ellipse cx="90" cy="82" rx="40" ry="34" fill="#D1966E"/>
+
+              <!-- Snout -->
+              <ellipse cx="90" cy="91" rx="16" ry="12" fill="#FFF5F7"/>
+              <!-- Nose -->
+              <path d="M85 87.5C85 85.5 95 85.5 95 87.5C95 90 91.5 92.5 90 92.5C88.5 92.5 85 90 85 87.5Z" fill="#2D1520"/>
+              <!-- Cute Pleading Smile -->
+              <path d="M84 96.5Q90 100.5 96 96.5" stroke="#2D1520" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Eyes with Blink -->
+              <g class="animate-blink">
+                <circle cx="74" cy="79" r="4.2" fill="#2D1520"/>
+                <circle cx="75.3" cy="77.6" r="1.4" fill="#FFFFFF"/>
+                <circle cx="106" cy="79" r="4.2" fill="#2D1520"/>
+                <circle cx="107.3" cy="77.6" r="1.4" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Cute Eyebrows -->
+              <path d="M68 71.5Q74 69 79 72" stroke="#6E4735" stroke-width="2" stroke-linecap="round"/>
+              <path d="M112 71.5Q106 69 101 72" stroke="#6E4735" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="66" cy="88" rx="6.5" ry="4" fill="#F4A2B3" fill-opacity="0.8"/>
+              <ellipse cx="114" cy="88" rx="6.5" ry="4" fill="#F4A2B3" fill-opacity="0.8"/>
+
+              <!-- Bouquet Stems & Leaves -->
+              <path d="M90 144L78 116" stroke="#76A873" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M90 144L90 112" stroke="#679964" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M90 144L103 116" stroke="#76A873" stroke-width="3.2" stroke-linecap="round"/>
+              <ellipse cx="76" cy="127" rx="7" ry="4" transform="rotate(-30 76 127)" fill="#88BC85"/>
+              <ellipse cx="104" cy="127" rx="7" ry="4" transform="rotate(30 104 127)" fill="#88BC85"/>
+
+              <!-- Bouquet Wrapper Cone -->
+              <path d="M73 124L107 124L90 153Z" fill="#FFE8EE" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- Ribbon Bow -->
+              <path d="M84 137L96 143M96 137L84 143" stroke="#9F2B48" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Three Pastel Pink Roses -->
+              <circle cx="77" cy="113" r="8.5" fill="#F4A2B3"/>
+              <circle cx="77" cy="113" r="4.5" fill="#9F2B48"/>
+              <circle cx="103" cy="113" r="8.5" fill="#F4A2B3"/>
+              <circle cx="103" cy="113" r="4.5" fill="#9F2B48"/>
+              <circle cx="90" cy="108" r="9.5" fill="#F4A2B3"/>
+              <circle cx="90" cy="108" r="5" fill="#FFE8EE"/>
+
+              <!-- Bear Paws Holding Bouquet -->
+              <ellipse cx="72" cy="133" rx="11" ry="8.5" transform="rotate(20 72 133)" fill="#D1966E" stroke="#B67B55" stroke-width="1.2"/>
+              <ellipse cx="108" cy="133" rx="11" ry="8.5" transform="rotate(-20 108 133)" fill="#D1966E" stroke="#B67B55" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Handwritten Script Greeting -->
+        <h1 class="font-script text-3xl sm:text-5xl font-bold text-center text-rose leading-tight">
+          My Dearest <span class="js-recipient-name">Pammo</span>,
+        </h1>
+
+        <div class="gold-divider my-4"></div>
+
+        <!-- Sincere Apology Body -->
+        <div id="apology-body" class="space-y-4 text-center text-cocoa/95 text-[15px] sm:text-[17px] leading-relaxed font-medium px-1 sm:px-3">
+          <p>
+            I'm sorry pammo for not being perfect i make mistakes sometimes like yesterday i did and today also actually I am mad at my own eyes that how could they've not noticed how magnificently beautiful your hairs are looking but unki bhi koi galti ni jab iss khoobsurat chehre se nazar alag ho tab naa hairs par jaaye please forgive me baby please please please
+          </p>
+        </div>
+
+        <!-- Handwritten Script Sign-Off -->
+        <div class="mt-6 pt-2 text-center">
+          <p id="apology-signoff" class="font-script text-2xl sm:text-3xl text-rose font-bold">
+            Forever yours, Abhishek ❤️
+          </p>
+        </div>
+
+        <!-- Advance CTA Button -->
+        <div class="mt-7 flex justify-center">
+          <button
+            id="to-coupons-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-rose hover:bg-rose-dark text-white font-semibold text-sm sm:text-base shadow-[0_10px_24px_-6px_rgba(159,43,72,0.48)] hover:shadow-[0_14px_28px_-4px_rgba(159,43,72,0.6)] transform hover:-translate-y-0.5 transition-all cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/30"
+          >
+            <span>I brought a few peace offerings for you →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: INTERACTIVE PEACE OFFERING COUPONS               -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="hidden w-full max-w-2xl mx-auto">
+      <div class="paper-card rounded-3xl p-6 sm:p-9">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-blush/90 text-rose border border-rose/20 mb-2">
+            Tap to Claim Yours
+          </span>
+          <h2 class="font-romantic text-2xl sm:text-3xl font-bold text-cocoa">
+            Little Peace Offerings for <span class="js-recipient-name">Pammo</span> 🎁
+          </h2>
+          <p class="text-sm sm:text-base text-cocoa/75 mt-1.5 font-medium">
+            Tap every love-coupon you want to redeem — valid immediately!
+          </p>
+        </div>
+
+        <!-- 4 Clickable Love-Coupons Grid -->
+        <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Coupon 1 -->
+          <button
+            type="button"
+            data-coupon-id="hugs"
+            data-coupon-title="Unlimited Tight Hugs"
+            class="coupon-card group text-left p-5 rounded-2xl bg-[#FFFDFB] border-2 border-dashed border-rose/35 hover:border-rose shadow-sm hover:shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/20 overflow-hidden"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-blush/85 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                🤗
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Love Pass #01</span>
+                <h3 class="font-romantic font-bold text-lg text-cocoa leading-snug mt-0.5">
+                  Unlimited Tight Hugs
+                </h3>
+                <p class="text-xs sm:text-sm text-cocoa/75 mt-1 font-medium">
+                  Redeemable anytime, anywhere, zero expiry.
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-rose/10 flex items-center justify-between text-xs font-semibold text-rose">
+              <span class="coupon-hint">Tap to claim coupon</span>
+              <span>Valid Anytime ♥</span>
+            </div>
+            <!-- Claimed Stamp Overlay -->
+            <div class="coupon-stamp-overlay hidden absolute top-1/2 left-1/2 pointer-events-none z-20">
+              <span class="claimed-stamp font-script inline-block px-4 py-1 rounded-lg border-2 border-rose text-rose font-bold text-xl sm:text-2xl tracking-wider uppercase bg-[#FFFDFB]/95 shadow-md whitespace-nowrap">
+                CLAIMED ❤️
+              </span>
+            </div>
+          </button>
+
+          <!-- Coupon 2 -->
+          <button
+            type="button"
+            data-coupon-id="food"
+            data-coupon-title="Your Favorite Food & Dessert Date"
+            class="coupon-card group text-left p-5 rounded-2xl bg-[#FFFDFB] border-2 border-dashed border-rose/35 hover:border-rose shadow-sm hover:shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/20 overflow-hidden"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-blush/85 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                🍰
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Love Pass #02</span>
+                <h3 class="font-romantic font-bold text-lg text-cocoa leading-snug mt-0.5">
+                  Your Favorite Food &amp; Dessert Date
+                </h3>
+                <p class="text-xs sm:text-sm text-cocoa/75 mt-1 font-medium">
+                  My treat, your choice of spot, zero complaints.
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-rose/10 flex items-center justify-between text-xs font-semibold text-rose">
+              <span class="coupon-hint">Tap to claim coupon</span>
+              <span>Chef's Treat ♥</span>
+            </div>
+            <!-- Claimed Stamp Overlay -->
+            <div class="coupon-stamp-overlay hidden absolute top-1/2 left-1/2 pointer-events-none z-20">
+              <span class="claimed-stamp font-script inline-block px-4 py-1 rounded-lg border-2 border-rose text-rose font-bold text-xl sm:text-2xl tracking-wider uppercase bg-[#FFFDFB]/95 shadow-md whitespace-nowrap">
+                CLAIMED ❤️
+              </span>
+            </div>
+          </button>
+
+          <!-- Coupon 3 -->
+          <button
+            type="button"
+            data-coupon-id="attention"
+            data-coupon-title="100% Undivided Attention & Compliments"
+            class="coupon-card group text-left p-5 rounded-2xl bg-[#FFFDFB] border-2 border-dashed border-rose/35 hover:border-rose shadow-sm hover:shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/20 overflow-hidden"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-blush/85 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                🫶
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Love Pass #03</span>
+                <h3 class="font-romantic font-bold text-lg text-cocoa leading-snug mt-0.5">
+                  100% Undivided Attention &amp; Compliments
+                </h3>
+                <p class="text-xs sm:text-sm text-cocoa/75 mt-1 font-medium">
+                  Eyes strictly on you &amp; your gorgeous hair.
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-rose/10 flex items-center justify-between text-xs font-semibold text-rose">
+              <span class="coupon-hint">Tap to claim coupon</span>
+              <span>All Eyes On You ♥</span>
+            </div>
+            <!-- Claimed Stamp Overlay -->
+            <div class="coupon-stamp-overlay hidden absolute top-1/2 left-1/2 pointer-events-none z-20">
+              <span class="claimed-stamp font-script inline-block px-4 py-1 rounded-lg border-2 border-rose text-rose font-bold text-xl sm:text-2xl tracking-wider uppercase bg-[#FFFDFB]/95 shadow-md whitespace-nowrap">
+                CLAIMED ❤️
+              </span>
+            </div>
+          </button>
+
+          <!-- Coupon 4 -->
+          <button
+            type="button"
+            data-coupon-id="movie"
+            data-coupon-title="Full Movie & Playlist Control"
+            class="coupon-card group text-left p-5 rounded-2xl bg-[#FFFDFB] border-2 border-dashed border-rose/35 hover:border-rose shadow-sm hover:shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/20 overflow-hidden"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-blush/85 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                🎬
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Love Pass #04</span>
+                <h3 class="font-romantic font-bold text-lg text-cocoa leading-snug mt-0.5">
+                  Full Movie &amp; Playlist Control
+                </h3>
+                <p class="text-xs sm:text-sm text-cocoa/75 mt-1 font-medium">
+                  You hold the remote and aux cord all night.
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-rose/10 flex items-center justify-between text-xs font-semibold text-rose">
+              <span class="coupon-hint">Tap to claim coupon</span>
+              <span>Your Choice ♥</span>
+            </div>
+            <!-- Claimed Stamp Overlay -->
+            <div class="coupon-stamp-overlay hidden absolute top-1/2 left-1/2 pointer-events-none z-20">
+              <span class="claimed-stamp font-script inline-block px-4 py-1 rounded-lg border-2 border-rose text-rose font-bold text-xl sm:text-2xl tracking-wider uppercase bg-[#FFFDFB]/95 shadow-md whitespace-nowrap">
+                CLAIMED ❤️
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Claim Counter & Next Stage Button -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gold/25">
+          <p id="claimed-counter-text" class="text-sm font-semibold text-cocoa/80">
+            0 of 4 offerings claimed so far ✨
+          </p>
+          <button
+            id="to-question-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-rose hover:bg-rose-dark text-white font-semibold text-base shadow-[0_10px_24px_-6px_rgba(159,43,72,0.5)] transform hover:-translate-y-0.5 transition-all cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/30"
+          >
+            <span>One Last Question...</span>
+            <span aria-hidden="true">🥺</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: THE FORGIVENESS QUESTION (PLAYFUL & SWEET)       -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="hidden w-full max-w-lg mx-auto">
+      <div class="paper-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <!-- Cute Puppy-Eyes Heart Illustration -->
+        <div class="flex justify-center mb-3">
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 animate-bear-sway" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute pleading puppy eyes heart">
+            <!-- Soft Glow -->
+            <circle cx="70" cy="72" r="52" fill="#FFE4E8" fill-opacity="0.7"/>
+            <!-- Cute Puppy Ears -->
+            <path d="M35 48C22 46 16 64 25 78C30 85 38 76 40 64Z" fill="#C68B63"/>
+            <path d="M105 48C118 46 124 64 115 78C110 85 102 76 100 64Z" fill="#C68B63"/>
+            <!-- Round Cute Face -->
+            <circle cx="70" cy="74" r="36" fill="#E3B38F"/>
+            <ellipse cx="70" cy="84" rx="22" ry="17" fill="#FFF5F2"/>
+            <!-- Big Glistening Puppy Eyes -->
+            <circle cx="55" cy="70" r="8.5" fill="#3B2327"/>
+            <circle cx="52.5" cy="67" r="3" fill="#FFFFFF"/>
+            <circle cx="57.5" cy="72.5" r="1.5" fill="#FFFFFF"/>
+
+            <circle cx="85" cy="70" r="8.5" fill="#3B2327"/>
+            <circle cx="82.5" cy="67" r="3" fill="#FFFFFF"/>
+            <circle cx="87.5" cy="72.5" r="1.5" fill="#FFFFFF"/>
+
+            <!-- Pleading Eyebrows -->
+            <path d="M47 58Q55 54 61 59" stroke="#6E4735" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M93 58Q85 54 79 59" stroke="#6E4735" stroke-width="2.4" stroke-linecap="round"/>
+
+            <!-- Nose & Tiny Wobbly Mouth -->
+            <ellipse cx="70" cy="81" rx="4.5" ry="3.2" fill="#5A393E"/>
+            <path d="M64 89Q70 86 76 89" stroke="#5A393E" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Blush -->
+            <ellipse cx="44" cy="80" rx="5.5" ry="3.2" fill="#F48B9D" fill-opacity="0.75"/>
+            <ellipse cx="96" cy="80" rx="5.5" ry="3.2" fill="#F48B9D" fill-opacity="0.75"/>
+          </svg>
+        </div>
+
+        <h2 class="font-romantic text-2xl sm:text-4xl font-bold text-cocoa">
+          Will you forgive me, <span class="js-recipient-name">Pammo</span>?
+        </h2>
+        <p class="text-sm sm:text-base text-cocoa/80 mt-2 font-medium max-w-sm mx-auto">
+          I promise extra cuddles, endless compliments on your gorgeous hair, and all your favorite treats.
+        </p>
+
+        <!-- Safe Interactive Arena for Yes & Playful Dodging No Button -->
+        <div
+          id="forgiveness-arena"
+          class="relative w-full min-h-[210px] sm:min-h-[230px] mt-6 rounded-2xl bg-blush/25 border border-rose/15 flex flex-col sm:flex-row items-center justify-center gap-4 p-5 select-none overflow-hidden"
+        >
+          <!-- Prominent Warm Rose YES Button -->
+          <button
+            id="yes-btn"
+            type="button"
+            class="z-20 px-7 py-3.5 rounded-full bg-rose hover:bg-rose-dark text-white font-bold text-base sm:text-lg shadow-[0_12px_28px_-4px_rgba(159,43,72,0.55)] cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/35 whitespace-nowrap"
+          >
+            Yes, I forgive you ❤️
+          </button>
+
+          <!-- Playful Dodging NO Button -->
+          <button
+            id="no-btn"
+            type="button"
+            class="z-30 px-5 py-3 rounded-full bg-white hover:bg-blush/60 text-cocoa/85 border border-rose/30 font-semibold text-sm sm:text-base shadow-sm cursor-pointer focus:outline-none whitespace-nowrap"
+          >
+            Still a little mad 😤
+          </button>
+        </div>
+
+        <p id="pleading-caption" class="text-xs text-rose-dark/75 font-semibold mt-3 min-h-[18px] transition-opacity">
+          Choose wisely, my heart is in your hands 💓
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 5: CELEBRATION FINALE                               -->
+    <!-- ========================================================= -->
+    <section id="stage-5" class="hidden w-full max-w-xl mx-auto">
+      <div class="paper-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden border-2 border-gold/40">
+        <!-- Celebration Ribbon Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush text-rose-dark font-bold text-xs uppercase tracking-wider border border-rose/25 mb-4">
+          <span>Officially Forgiven</span>
+          <span>🎉</span>
+        </div>
+
+        <h2 class="font-romantic text-2xl sm:text-4xl font-bold text-cocoa leading-tight">
+          Yay! You just made me the happiest guy alive! 🥰
+        </h2>
+
+        <p class="text-sm sm:text-base text-cocoa/85 mt-3 font-medium max-w-md mx-auto leading-relaxed">
+          Thank you for forgiving me, <span class="js-recipient-name font-semibold text-rose-dark">Pammo</span>. Take a screenshot of your claimed peace offerings below and send it to me so I can start spoiling you right away!
+        </p>
+
+        <!-- Summary Box of Claimed Peace Offerings -->
+        <div class="mt-6 rounded-2xl bg-[#FFFDFB] border border-gold/45 p-5 text-left shadow-xs">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-rose/15">
+            <h3 class="font-romantic font-bold text-base sm:text-lg text-cocoa flex items-center gap-2">
+              <span>🎟️</span>
+              <span>Your Claimed Peace Offerings</span>
+            </h3>
+            <span id="finale-badge-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blush text-rose">
+              4 / 4 Ready
+            </span>
+          </div>
+
+          <ul id="claimed-summary-list" class="space-y-2.5 text-sm font-semibold text-cocoa/90">
+            <!-- Populated dynamically via JS -->
+          </ul>
+
+          <div class="mt-4 pt-3 border-t border-gold/30 flex items-center justify-between text-xs text-cocoa/70">
+            <span>Signed with love:</span>
+            <span id="finale-signoff" class="font-script text-xl sm:text-2xl text-rose font-bold">
+              Forever yours, Abhishek ❤️
+            </span>
+          </div>
+        </div>
+
+        <!-- Celebration Interactive Buttons -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="read-letter-again-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-rose hover:bg-rose-dark text-white font-semibold text-sm sm:text-base shadow-[0_10px_24px_-6px_rgba(159,43,72,0.48)] transition-all cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose/30"
+          >
+            <span>Read Letter Again 💌</span>
+          </button>
+
+          <button
+            id="copy-reply-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-blush/85 hover:bg-blush text-rose font-semibold text-sm sm:text-base border border-rose/25 transition-all cursor-pointer focus:outline-none"
+          >
+            <span>Copy Sweet Reply</span>
+            <span>🥰</span>
+          </button>
+
+          <button
+            id="replay-confetti-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#FFFDFB] hover:bg-blush/60 text-cocoa border border-gold/45 font-semibold text-sm sm:text-base transition-all cursor-pointer focus:outline-none"
+          >
+            <span>More Confetti</span>
+            <span>🎊</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- DISCREET BOTTOM-CORNER EDIT ICON (✏️)                     -->
+  <!-- ========================================================= -->
+  <button
+    id="open-edit-modal-btn"
+    type="button"
+    aria-label="Customize apology message"
+    title="Customize note"
+    class="fixed bottom-4 right-4 z-40 w-9 h-9 rounded-full bg-white/75 hover:bg-white text-cocoa/50 hover:text-rose border border-gold/25 shadow-xs flex items-center justify-center text-sm opacity-45 hover:opacity-100 transition-all cursor-pointer focus:outline-none"
+  >
+    ✏️
+  </button>
+
+  <!-- ========================================================= -->
+  <!-- MINIMAL CUSTOMIZATION MODAL                               -->
+  <!-- ========================================================= -->
+  <div
+    id="customize-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 bg-cocoa/40 backdrop-blur-xs flex items-center justify-center p-4"
+  >
+    <div class="bg-[#FFFDFC] rounded-3xl max-w-md w-full p-6 sm:p-7 border border-gold/40 shadow-2xl relative stage-enter">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-title" class="font-romantic text-xl font-bold text-cocoa">
+          Personalize Your Note ✨
+        </h3>
+        <button
+          id="close-edit-modal-btn"
+          type="button"
+          aria-label="Close modal"
+          class="w-8 h-8 rounded-full bg-blush/60 hover:bg-blush text-cocoa flex items-center justify-center text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-cocoa/70 mb-4">
+        Tweak any details below before sharing with her. Everything updates immediately.
+      </p>
+
+      <form id="customize-form" class="space-y-4">
+        <div>
+          <label for="input-recipient" class="block text-xs font-bold uppercase tracking-wider text-cocoa/80 mb-1">
+            Her Name or Endearment
+          </label>
+          <input
+            id="input-recipient"
+            type="text"
+            maxlength="40"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gold/40 text-cocoa text-sm font-medium focus:outline-none focus:border-rose"
+            placeholder="Pammo"
+          />
+        </div>
+
+        <div>
+          <label for="input-message" class="block text-xs font-bold uppercase tracking-wider text-cocoa/80 mb-1">
+            Apology Message
+          </label>
+          <textarea
+            id="input-message"
+            rows="4"
+            maxlength="650"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gold/40 text-cocoa text-sm font-medium leading-relaxed focus:outline-none focus:border-rose"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="input-signoff" class="block text-xs font-bold uppercase tracking-wider text-cocoa/80 mb-1">
+            Your Sign-Off
+          </label>
+          <input
+            id="input-signoff"
+            type="text"
+            maxlength="50"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gold/40 text-cocoa text-sm font-medium focus:outline-none focus:border-rose"
+            placeholder="Forever yours, Abhishek ❤️"
+          />
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button
+            id="reset-defaults-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-cocoa/70 hover:text-rose hover:bg-blush/50 transition-colors cursor-pointer"
+          >
+            Reset Default
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="copy-custom-link-btn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-blush/80 hover:bg-blush text-rose-dark text-xs font-bold transition-colors cursor-pointer"
+            >
+              Copy Share Link 🔗
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-rose hover:bg-rose-dark text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Floating Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-cocoa text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 translate-y-3 transition-all duration-300 whitespace-nowrap"
+  >
+    Copied to clipboard! ❤️
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE APPLICATION LOGIC & PARTICLE ENGINES          -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+       * 1. DEFAULT CONTENT & STATE MANAGEMENT
+       * --------------------------------------------------------- */
+      const DEFAULTS = {
+        recipient: 'Pammo',
+        message:
+          "I'm sorry pammo for not being perfect i make mistakes sometimes like yesterday i did and today also actually I am mad at my own eyes that how could they've not noticed how magnificently beautiful your hairs are looking but unki bhi koi galti ni jab iss khoobsurat chehre se nazar alag ho tab naa hairs par jaaye please forgive me baby please please please",
+        signoff: 'Forever yours, Abhishek ❤️',
+      };
+
+      const ALL_OFFERINGS = [
+        { id: 'hugs', title: 'Unlimited Tight Hugs', icon: '🤗' },
+        { id: 'food', title: 'Your Favorite Food & Dessert Date', icon: '🍰' },
+        { id: 'attention', title: '100% Undivided Attention & Compliments', icon: '🫶' },
+        { id: 'movie', title: 'Full Movie & Playlist Control', icon: '🎬' },
+      ];
+
+      const PLEADING_PHRASES = [
+        'Still a little mad 😤',
+        'Are you sure, Pammo? 🥺',
+        "I promise I'll notice your gorgeous hair first thing!",
+        'Look at my puppy eyes...',
+        'Pretty please with extra dessert? 🍰',
+        'Okay fine, tap the crimson button ❤️',
+      ];
+
+      const state = {
+        currentStage: 1,
+        recipient: DEFAULTS.recipient,
+        message: DEFAULTS.message,
+        signoff: DEFAULTS.signoff,
+        claimedCoupons: new Set(),
+        dodgeCount: 0,
+        yesScale: 1,
+      };
+
+      /* ---------------------------------------------------------
+       * 2. GENTLE PROCEDURAL WEB AUDIO CHIMES (NO EXTERNAL URLS)
+       * --------------------------------------------------------- */
+      let audioCtx = null;
+
+      function playGentleChime(type) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          const notesByType = {
+            open: [523.25, 659.25, 783.99],
+            claim: [587.33, 880.0],
+            dodge: [392.0, 349.23],
+            celebrate: [523.25, 659.25, 783.99, 1046.5],
+          };
+
+          const notes = notesByType[type] || [523.25];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.45);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.48);
+          });
+        } catch (err) {
+          // Silently ignore if browser blocks audio
+        }
+      }
+
+      /* ---------------------------------------------------------
+       * 3. TOAST NOTIFICATION & CLIPBOARD HELPER
+       * --------------------------------------------------------- */
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toastEl = document.getElementById('toast');
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 2800);
+      }
+
+      function copyTextSafely(text, successMsg) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Unable to copy automatically — feel free to screenshot! 📸');
+        }
+      }
+
+      /* ---------------------------------------------------------
+       * 4. AMBIENT BACKGROUND BOKEH & FLOATING HEARTS CANVAS
+       * --------------------------------------------------------- */
+      const bgCanvas = document.getElementById('bg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let bgParticles = [];
+      let burstParticles = [];
+
+      function resizeCanvas(canvas) {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawHeartPath(ctx, x, y, size) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.restore();
+      }
+
+      function initBgParticles() {
+        const count = window.innerWidth < 640 ? 22 : 34;
+        bgParticles = [];
+        const colors = [
+          'rgba(159, 43, 72, 0.14)',
+          'rgba(244, 162, 179, 0.34)',
+          'rgba(212, 175, 55, 0.16)',
+          'rgba(255, 232, 238, 0.45)',
+        ];
+
+        for (let i = 0; i < count; i++) {
+          bgParticles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            size: Math.random() * 14 + 8,
+            speedY: Math.random() * 0.45 + 0.18,
+            driftX: (Math.random() - 0.5) * 0.35,
+            wobblePhase: Math.random() * Math.PI * 2,
+            isHeart: i % 2 === 0,
+            color: colors[i % colors.length],
+          });
+        }
+      }
+
+      function spawnMiniHeartBurst(clientX, clientY) {
+        const burstColors = ['#9F2B48', '#F4A2B3', '#D4AF37', '#C43B5D'];
+        for (let i = 0; i < 14; i++) {
+          const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+          const speed = Math.random() * 3.4 + 1.8;
+          burstParticles.push({
+            x: clientX,
+            y: clientY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: Math.random() * 9 + 7,
+            alpha: 1,
+            color: burstColors[i % burstColors.length],
+          });
+        }
+      }
+
+      function animateAmbientLayer() {
+        bgCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = 0; i < bgParticles.length; i++) {
+          const p = bgParticles[i];
+          p.y -= p.speedY;
+          p.wobblePhase += 0.015;
+          p.x += p.driftX + Math.sin(p.wobblePhase) * 0.25;
+
+          if (p.y < -30) {
+            p.y = window.innerHeight + 25;
+            p.x = Math.random() * window.innerWidth;
+          }
+          if (p.x < -30) p.x = window.innerWidth + 25;
+          if (p.x > window.innerWidth + 30) p.x = -25;
+
+          bgCtx.fillStyle = p.color;
+          if (p.isHeart) {
+            drawHeartPath(bgCtx, p.x, p.y, p.size);
+            bgCtx.fill();
+          } else {
+            bgCtx.beginPath();
+            bgCtx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.08;
+          b.alpha -= 0.022;
+
+          if (b.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          bgCtx.save();
+          bgCtx.globalAlpha = Math.max(0, b.alpha);
+          bgCtx.fillStyle = b.color;
+          drawHeartPath(bgCtx, b.x, b.y, b.size);
+          bgCtx.fill();
+          bgCtx.restore();
+        }
+
+        requestAnimationFrame(animateAmbientLayer);
+      }
+
+      /* ---------------------------------------------------------
+       * 5. STAGE 5 CONFETTI & FALLING HEARTS CELEBRATION CANVAS
+       * --------------------------------------------------------- */
+      const celCanvas = document.getElementById('celebration-canvas');
+      const celCtx = celCanvas.getContext('2d');
+      let celebrationItems = [];
+      let celebrationRunning = false;
+
+      function launchCelebration() {
+        const palette = ['#9F2B48', '#FFE8EE', '#F4A2B3', '#D4AF37', '#E8CE74', '#FFF5F7'];
+        const count = window.innerWidth < 640 ? 75 : 120;
+
+        for (let i = 0; i < count; i++) {
+          celebrationItems.push({
+            x: Math.random() * window.innerWidth,
+            y: -20 - Math.random() * window.innerHeight * 0.65,
+            size: Math.random() * 10 + 7,
+            speedY: Math.random() * 2.6 + 1.8,
+            speedX: (Math.random() - 0.5) * 2.2,
+            rotation: Math.random() * Math.PI * 2,
+            rotationSpeed: (Math.random() - 0.5) * 0.09,
+            isHeart: Math.random() > 0.42,
+            color: palette[i % palette.length],
+            alpha: 1,
+          });
+        }
+
+        if (!celebrationRunning) {
+          celebrationRunning = true;
+          animateCelebration();
+        }
+      }
+
+      function animateCelebration() {
+        celCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = celebrationItems.length - 1; i >= 0; i--) {
+          const item = celebrationItems[i];
+          item.y += item.speedY;
+          item.x += item.speedX + Math.sin(item.y * 0.02) * 0.7;
+          item.rotation += item.rotationSpeed;
+
+          if (item.y > window.innerHeight + 30) {
+            celebrationItems.splice(i, 1);
+            continue;
+          }
+
+          celCtx.save();
+          celCtx.translate(item.x, item.y);
+          celCtx.rotate(item.rotation);
+          celCtx.fillStyle = item.color;
+
+          if (item.isHeart) {
+            drawHeartPath(celCtx, 0, -item.size / 2, item.size * 1.25);
+            celCtx.fill();
+          } else {
+            celCtx.fillRect(-item.size / 2, -item.size / 3, item.size, item.size * 0.55);
+          }
+          celCtx.restore();
+        }
+
+        if (celebrationItems.length > 0) {
+          requestAnimationFrame(animateCelebration);
+        } else {
+          celebrationRunning = false;
+        }
+      }
+
+      /* ---------------------------------------------------------
+       * 6. MULTI-STAGE NAVIGATION CONTROLLER
+       * --------------------------------------------------------- */
+      function goToStage(stageNum) {
+        state.currentStage = stageNum;
+
+        for (let s = 1; s <= 5; s++) {
+          const el = document.getElementById(`stage-${s}`);
+          if (!el) continue;
+          if (s === stageNum) {
+            el.classList.remove('hidden');
+            el.classList.remove('stage-enter');
+            void el.offsetWidth;
+            el.classList.add('stage-enter');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+
+        const progressNav = document.getElementById('progress-dots');
+        if (stageNum >= 2) {
+          progressNav.classList.remove('hidden');
+          progressNav.classList.add('flex');
+          document.querySelectorAll('.step-dot').forEach((dot) => {
+            const step = Number(dot.getAttribute('data-step'));
+            if (step === stageNum) {
+              dot.className = 'step-dot w-6 h-2.5 rounded-full bg-rose transition-all duration-300 cursor-pointer';
+            } else if (step < stageNum) {
+              dot.className = 'step-dot w-2.5 h-2.5 rounded-full bg-rose/60 transition-all duration-300 cursor-pointer';
+            } else {
+              dot.className = 'step-dot w-2.5 h-2.5 rounded-full bg-rose/25 transition-all duration-300 cursor-pointer';
+            }
+          });
+        } else {
+          progressNav.classList.add('hidden');
+          progressNav.classList.remove('flex');
+        }
+
+        if (stageNum === 5) {
+          populateFinaleSummary();
+          launchCelebration();
+          playGentleChime('celebrate');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---------------------------------------------------------
+       * 7. STAGE 1: SEALED ENVELOPE INTERACTION
+       * --------------------------------------------------------- */
+      const envelopeBox = document.getElementById('envelope-box');
+      const openLetterBtn = document.getElementById('open-letter-btn');
+      let envelopeOpened = false;
+
+      function triggerOpenEnvelope(e) {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        playGentleChime('open');
+        envelopeBox.classList.add('envelope-open');
+
+        const rect = envelopeBox.getBoundingClientRect();
+        const burstX = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+        const burstY = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+        spawnMiniHeartBurst(burstX, burstY);
+
+        setTimeout(() => {
+          goToStage(2);
+        }, 950);
+      }
+
+      envelopeBox.addEventListener('click', triggerOpenEnvelope);
+      envelopeBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerOpenEnvelope(e);
+        }
+      });
+      openLetterBtn.addEventListener('click', triggerOpenEnvelope);
+
+      /* ---------------------------------------------------------
+       * 8. STAGE 2 -> STAGE 3 -> STAGE 4 TRANSITIONS
+       * --------------------------------------------------------- */
+      document.getElementById('to-coupons-btn').addEventListener('click', () => {
+        playGentleChime('claim');
+        goToStage(3);
+      });
+
+      document.getElementById('to-question-btn').addEventListener('click', () => {
+        playGentleChime('claim');
+        goToStage(4);
+      });
+
+      document.querySelectorAll('.step-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetStep = Number(dot.getAttribute('data-step'));
+          if (targetStep && targetStep <= Math.max(state.currentStage, 4)) {
+            goToStage(targetStep);
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 9. STAGE 3: INTERACTIVE PEACE OFFERING COUPONS
+       * --------------------------------------------------------- */
+      const couponCards = document.querySelectorAll('.coupon-card');
+      const claimedCounterText = document.getElementById('claimed-counter-text');
+
+      function updateClaimedCounter() {
+        const count = state.claimedCoupons.size;
+        if (count === 4) {
+          claimedCounterText.textContent = 'All 4 offerings claimed! You deserve every single one ❤️';
+          claimedCounterText.classList.add('text-rose-dark');
+        } else {
+          claimedCounterText.textContent = `${count} of 4 offerings claimed so far ✨`;
+          claimedCounterText.classList.remove('text-rose-dark');
+        }
+      }
+
+      couponCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const id = card.getAttribute('data-coupon-id');
+          const stampOverlay = card.querySelector('.coupon-stamp-overlay');
+          const hintText = card.querySelector('.coupon-hint');
+
+          const rect = card.getBoundingClientRect();
+          const cx = e.clientX || rect.left + rect.width / 2;
+          const cy = e.clientY || rect.top + rect.height / 2;
+
+          if (!state.claimedCoupons.has(id)) {
+            state.claimedCoupons.add(id);
+            card.classList.remove('border-rose/35', 'bg-[#FFFDFB]');
+            card.classList.add('border-rose', 'bg-blush/35', 'shadow-md');
+            stampOverlay.classList.remove('hidden');
+            if (hintText) hintText.textContent = 'Claimed & ready for you!';
+            playGentleChime('claim');
+            spawnMiniHeartBurst(cx, cy);
+          } else {
+            spawnMiniHeartBurst(cx, cy);
+          }
+
+          updateClaimedCounter();
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 10. STAGE 4: PLAYFUL DODGING BUTTON & GROWING YES BUTTON
+       * --------------------------------------------------------- */
+      const forgivenessArena = document.getElementById('forgiveness-arena');
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const pleadingCaption = document.getElementById('pleading-caption');
+
+      function dodgePlayfulButton(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        state.dodgeCount += 1;
+        playGentleChime('dodge');
+
+        const phraseIndex = Math.min(state.dodgeCount, PLEADING_PHRASES.length - 1);
+        noBtn.textContent = PLEADING_PHRASES[phraseIndex];
+
+        if (state.dodgeCount >= PLEADING_PHRASES.length - 1) {
+          pleadingCaption.textContent = 'Even the button knows we belong together 🥺❤️';
+        } else {
+          pleadingCaption.textContent = `Nice try! (${state.dodgeCount} dodge${state.dodgeCount > 1 ? 's' : ''}) 💨`;
+        }
+
+        // Gently grow the 'Yes, I forgive you ❤️' button and warm up its glow
+        state.yesScale = Math.min(1 + state.dodgeCount * 0.08, 1.42);
+        yesBtn.style.transform = `scale(${state.yesScale})`;
+        yesBtn.style.boxShadow = `0 14px 34px -2px rgba(159, 43, 72, ${Math.min(0.55 + state.dodgeCount * 0.06, 0.85)})`;
+
+        // Calculate safe random coordinates inside #forgiveness-arena
+        const arenaWidth = forgivenessArena.clientWidth;
+        const arenaHeight = forgivenessArena.clientHeight;
+        const padding = 12;
+
+        noBtn.style.position = 'absolute';
+        const btnWidth = noBtn.offsetWidth || 150;
+        const btnHeight = noBtn.offsetHeight || 44;
+
+        const maxX = Math.max(padding, arenaWidth - btnWidth - padding);
+        const maxY = Math.max(padding, arenaHeight - btnHeight - padding);
+
+        const randomX = Math.floor(padding + Math.random() * (maxX - padding));
+        const randomY = Math.floor(padding + Math.random() * (maxY - padding));
+
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+      }
+
+      noBtn.addEventListener('mouseenter', dodgePlayfulButton);
+      noBtn.addEventListener('touchstart', dodgePlayfulButton, { passive: false });
+      noBtn.addEventListener('click', dodgePlayfulButton);
+
+      yesBtn.addEventListener('click', (e) => {
+        const rect = yesBtn.getBoundingClientRect();
+        const bx = e.clientX || rect.left + rect.width / 2;
+        const by = e.clientY || rect.top + rect.height / 2;
+        spawnMiniHeartBurst(bx, by);
+        goToStage(5);
+      });
+
+      /* ---------------------------------------------------------
+       * 11. STAGE 5: FINALE SUMMARY & CELEBRATION ACTIONS
+       * --------------------------------------------------------- */
+      function populateFinaleSummary() {
+        const listEl = document.getElementById('claimed-summary-list');
+        const badgeEl = document.getElementById('finale-badge-count');
+        const signoffEl = document.getElementById('finale-signoff');
+
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        const itemsToShow =
+          state.claimedCoupons.size > 0
+            ? ALL_OFFERINGS.filter((item) => state.claimedCoupons.has(item.id))
+            : ALL_OFFERINGS;
+
+        if (badgeEl) {
+          badgeEl.textContent = `${itemsToShow.length} / 4 Ready`;
+        }
+        if (signoffEl) {
+          signoffEl.textContent = state.signoff;
+        }
+
+        itemsToShow.forEach((item) => {
+          const li = document.createElement('li');
+          li.className =
+            'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-blush/35 border border-rose/15';
+          li.innerHTML = `
+            <span class="flex items-center gap-2.5">
+              <span class="text-lg">${item.icon}</span>
+              <span>${item.title}</span>
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white text-rose border border-rose/25 shrink-0">
+              Claimed ❤️
+            </span>
+          `;
+          listEl.appendChild(li);
+        });
+      }
+
+      document.getElementById('read-letter-again-btn').addEventListener('click', () => {
+        playGentleChime('open');
+        goToStage(2);
+      });
+
+      document.getElementById('copy-reply-btn').addEventListener('click', () => {
+        const itemsToShow =
+          state.claimedCoupons.size > 0
+            ? ALL_OFFERINGS.filter((item) => state.claimedCoupons.has(item.id))
+            : ALL_OFFERINGS;
+        const couponNames = itemsToShow.map((i) => `${i.icon} ${i.title}`).join(', ');
+        const replyText = `I forgive you! ❤️ Now you owe me: ${couponNames} 🥰`;
+        copyTextSafely(replyText, 'Sweet reply copied — paste & send it to him! 🥰');
+      });
+
+      document.getElementById('replay-confetti-btn').addEventListener('click', () => {
+        launchCelebration();
+        playGentleChime('celebrate');
+      });
+
+      /* ---------------------------------------------------------
+       * 12. CUSTOMIZATION MODAL & SHARE LINK GENERATOR
+       * --------------------------------------------------------- */
+      const customizeModal = document.getElementById('customize-modal');
+      const openEditModalBtn = document.getElementById('open-edit-modal-btn');
+      const closeEditModalBtn = document.getElementById('close-edit-modal-btn');
+      const customizeForm = document.getElementById('customize-form');
+      const inputRecipient = document.getElementById('input-recipient');
+      const inputMessage = document.getElementById('input-message');
+      const inputSignoff = document.getElementById('input-signoff');
+      const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+      const copyCustomLinkBtn = document.getElementById('copy-custom-link-btn');
+
+      function applyPersonalizationToDOM() {
+        document.title = `For ${state.recipient} 💌`;
+        document.querySelectorAll('.js-recipient-name').forEach((el) => {
+          el.textContent = state.recipient;
+        });
+
+        const bodyEl = document.getElementById('apology-body');
+        if (bodyEl) {
+          bodyEl.innerHTML = '';
+          const paragraphs = state.message.split(/\n+/).filter((line) => line.trim().length > 0);
+          paragraphs.forEach((text) => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            bodyEl.appendChild(p);
+          });
+        }
+
+        const signoffEl = document.getElementById('apology-signoff');
+        if (signoffEl) {
+          signoffEl.textContent = state.signoff;
+        }
+
+        const finaleSignoffEl = document.getElementById('finale-signoff');
+        if (finaleSignoffEl) {
+          finaleSignoffEl.textContent = state.signoff;
+        }
+      }
+
+      function loadFromUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const to = params.get('to');
+          const msg = params.get('msg');
+          const from = params.get('from');
+
+          if (to && to.trim()) state.recipient = to.trim().slice(0, 40);
+          if (msg && msg.trim()) state.message = msg.trim().slice(0, 650);
+          if (from && from.trim()) state.signoff = from.trim().slice(0, 50);
+        } catch (err) {
+          // Fallback to defaults if URL parsing fails
+        }
+        applyPersonalizationToDOM();
+      }
+
+      openEditModalBtn.addEventListener('click', () => {
+        inputRecipient.value = state.recipient;
+        inputMessage.value = state.message;
+        inputSignoff.value = state.signoff;
+        customizeModal.classList.remove('hidden');
+      });
+
+      closeEditModalBtn.addEventListener('click', () => {
+        customizeModal.classList.add('hidden');
+      });
+
+      customizeModal.addEventListener('click', (e) => {
+        if (e.target === customizeModal) {
+          customizeModal.classList.add('hidden');
+        }
+      });
+
+      customizeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.recipient = inputRecipient.value.trim() || DEFAULTS.recipient;
+        state.message = inputMessage.value.trim() || DEFAULTS.message;
+        state.signoff = inputSignoff.value.trim() || DEFAULTS.signoff;
+
+        applyPersonalizationToDOM();
+        customizeModal.classList.add('hidden');
+        showToast('Your personalized note has been saved! ✨');
+      });
+
+      resetDefaultsBtn.addEventListener('click', () => {
+        state.recipient = DEFAULTS.recipient;
+        state.message = DEFAULTS.message;
+        state.signoff = DEFAULTS.signoff;
+
+        inputRecipient.value = state.recipient;
+        inputMessage.value = state.message;
+        inputSignoff.value = state.signoff;
+
+        applyPersonalizationToDOM();
+        showToast('Restored original message for Pammo ❤️');
+      });
+
+      copyCustomLinkBtn.addEventListener('click', () => {
+        const currentRecipient = inputRecipient.value.trim() || state.recipient;
+        const currentMessage = inputMessage.value.trim() || state.message;
+        const currentSignoff = inputSignoff.value.trim() || state.signoff;
+
+        const url = new URL(window.location.href.split('?')[0]);
+        if (currentRecipient !== DEFAULTS.recipient) url.searchParams.set('to', currentRecipient);
+        if (currentMessage !== DEFAULTS.message) url.searchParams.set('msg', currentMessage);
+        if (currentSignoff !== DEFAULTS.signoff) url.searchParams.set('from', currentSignoff);
+
+        copyTextSafely(url.toString(), 'Shareable link copied to clipboard! 🔗❤️');
+      });
+
+      /* ---------------------------------------------------------
+       * 13. INITIALIZATION ON WINDOW LOAD
+       * --------------------------------------------------------- */
+      function initApp() {
+        loadFromUrlParams();
+        resizeCanvas(bgCanvas);
+        resizeCanvas(celCanvas);
+        initBgParticles();
+        animateAmbientLayer();
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas(bgCanvas);
+        resizeCanvas(celCanvas);
+      });
+
+      if (document.readyState === 'complete') {
+        initApp();
+      } else {
+        window.addEventListener('load', initApp);
+      }
+    })();
+  </script>
+</body>
+</html>
